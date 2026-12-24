@@ -142,15 +142,18 @@ function draw(moving=false){
   const axes=viewBasis(),lens=Math.tan(fov*.5),aspect=horizontal();
   const w=viewer.clientWidth,h=viewer.clientHeight;
   if(mode==='walking'){
-    const limit=moving?1600*movingQuality:touchMode.matches?1700:2400;
+    // Keep detail on ultrawide displays by budgeting pixels across both axes.
+    const limit=moving?2600:touchMode.matches?1700:4096;
+    const motionPixels=aspect>2.3?1170000:1440000;
+    const budget=moving?motionPixels*movingQuality*movingQuality:touchMode.matches?1900000:4800000;
     const dpr=Math.max(devicePixelRatio||1,moving||touchMode.matches?1:1.35);
-    const scale=Math.min(dpr,2,limit/Math.max(w,h));
+    const scale=Math.min(dpr,2,limit/Math.max(w,h),Math.sqrt(budget/(w*h)));
     walk.render(position,axes,[lens*aspect,lens],Math.round(w*scale),Math.round(h*scale),!moving);
     showLocation(nearestRoom());
     return;
   }
   if(!activeCube||!program)return;
-  const scale=Math.min(devicePixelRatio||1,2.1,3000/Math.max(w,h));
+  const scale=Math.min(devicePixelRatio||1,2.1,4096/Math.max(w,h),Math.sqrt(5100000/(w*h)));
   const dw=Math.round(w*scale),dh=Math.round(h*scale);
   if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw; canvas.height=dh;}
   gl.viewport(0,0,dw,dh);
@@ -199,9 +202,9 @@ function tick(time){
   // Use sustained frame times, avoiding a framebuffer allocation on every frame.
   if(mode==='walking'&&activeStep&&interactive&&elapsed<220){
     frameTime+=elapsed;
-    if(++frames>=16){
-      if(frameTime/frames>30)movingQuality=Math.max(.55,movingQuality-.15);
-      else if(frameTime/frames<18)movingQuality=Math.min(1,movingQuality+.075);
+    if(++frames>=28){
+      if(frameTime/frames>23)movingQuality=Math.max(.55,movingQuality-.15);
+      else if(frameTime/frames<15)movingQuality=Math.min(1,movingQuality+.075);
       frames=frameTime=0;
     }
   }
@@ -233,6 +236,7 @@ function nearestRoom(){
 function showLocation(room){
   if(shownRoom===room)return;
   shownRoom=room;
+  if(mode==='walking'&&!busy)linkTo(room.id,true);
   element('room-name').textContent=room.name;
   for(const card of nav.children)card.setAttribute('aria-current',String(card.dataset.id===room.id));
 }
