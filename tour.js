@@ -1,10 +1,10 @@
 const rooms = [
-  {id:'mat',name:'Matsalen',at:[9.27,1.58,-16.26],look:[7.33,1.38,-12.82],links:[['kok',10.3,1.35,-14.5],['salong',10.17,1.32,-17.07],['altan',5.45,1.32,-13.75]]},
+  {id:'mat',name:'Matsalen',at:[9.27,1.58,-16.26],look:[7.33,1.38,-12.82],links:[['kok',10.3,1.35,-14.5],['salong',10.17,1.32,-17.07]]},
   {id:'kok',name:'Köket',at:[11.68,1.61,-14.46],look:[12.41,1.32,-10.77],links:[['mat',9.67,1.35,-14.55],['eld',13.37,1.3,-13.9],['hall',14.64,1.35,-12.38]]},
   {id:'salong',name:'Vardagsrummet',at:[12.92,1.53,-16.70],look:[12.75,1.16,-20.71],links:[['mat',10.45,1.35,-16.45],['eld',12.15,1.35,-15.86]]},
   {id:'eld',name:'Braskaminen',at:[12.29,1.56,-12.1],look:[13.75,1.18,-13.65],links:[['kok',11.52,1.45,-11.05],['salong',11.97,1.37,-15.27]]},
   {id:'hall',name:'Hallen',at:[15.34,1.57,-10.65],look:[14.9,1.12,-13.82],links:[['kok',14.48,1.35,-12.34]]},
-  {id:'altan',name:'Altanen',at:[4.35,1.36,-14.25],look:[7.7,1.36,-14.45],links:[['mat',6.11,1.33,-13.77]]},
+  {id:'altan',name:'Takterrassen',at:[7.46,4.52,-13.91],look:[-1,1,-10],links:[]},
 ];
 const element = id => document.getElementById(id);
 const viewer = element('viewer');
@@ -218,4 +218,9 @@ element('share').onclick=async()=>{
 };
 new ResizeObserver(refresh).observe(viewer);
 if(fromId(location.hash.slice(1)))openRoom(location.hash.slice(1));
+
+addEventListener('hashchange',()=>{
+  const id=location.hash.slice(1);
+  if(fromId(id)&&id!==current?.id)openRoom(id);
+});
 
