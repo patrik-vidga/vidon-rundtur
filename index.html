@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#161914">
+<meta name="description" content="Kliv in i Vidön. En interaktiv rundtur från kök och matsal till vardagsrum och altan.">
+<title>Vidön — Hemma hos oss</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#" aria-label="Vidön, startsida"><span class="mark" aria-hidden="true">⌂</span> VIDÖN</a>
+<span class="mast">Hemma hos oss</span>
+<button id="share" type="button" class="pill">Dela rundtur <span aria-hidden="true">↗</span></button>
+</header>
+<main>
+<section class="hero" id="viewer" aria-label="Virtuell rundtur">
+<img id="poster" fetchpriority="high" src="media/hero.webp" alt="">
+<canvas id="pano" tabindex="-1" aria-label="360-gradersvy. Använd piltangenterna för att se dig omkring."></canvas>
+<div class="scrim"></div>
+<div class="intro" id="intro">
+<p class="eyebrow"><span></span> En personlig husvisning</p>
+<h1>Välkommen<br>till Vidön<span>.</span></h1>
+<p class="lead">Kliv in och se dig omkring, från köksön till altanen.</p>
+<button class="primary" id="start" type="button">Starta rundturen <b aria-hidden="true">→</b></button>
+</div>
+<div class="scene-ui" id="scene-ui" hidden>
+<div class="scene-label"><p class="eyebrow"><span></span> <span id="counter"></span> · 360°</p><h2 id="room-name"></h2></div>
+<div id="points"></div>
+<div class="tools"><button id="reset" title="Återställ vyn" aria-label="Återställ vyn">↺</button><button id="full" title="Helskärm" aria-label="Helskärm">⛶</button></div>
+<p class="hint" id="hint">Dra för att se dig omkring · välj en pil för att gå vidare</p>
+</div>
+<div class="hero-tag">VIDÖN <i></i> DIGITAL RUNDVANDRING</div>
+</section>
+<section class="rooms" aria-labelledby="room-heading">
+<div class="rooms-head"><div><p class="eyebrow"><span></span> Välj en plats</p><h2 id="room-heading">Rum för rum</h2></div><p>Sex platser att utforska i 360°.</p></div>
+<nav id="rooms" aria-label="Välj rum"></nav>
+</section>
+</main>
+<footer><span>VIDÖN</span><span>En digital rundtur i vår husmodell</span></footer>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="tour.js"></script>
+</body></html>
